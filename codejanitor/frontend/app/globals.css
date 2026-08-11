@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --accent: #00FF41;
+    --accent-dim: rgba(0, 255, 65, 0.12);
+    --accent-glow: 0 0 40px rgba(0, 255, 65, 0.18);
+    --surface: rgba(18, 18, 20, 0.95);
+    --border: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(255, 255, 255, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-[#0a0a0b] text-zinc-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    selection-background-color: rgba(0, 255, 65, 0.2);
+  }
+
+  ::selection {
+    background: rgba(0, 255, 65, 0.2);
+    color: #00FF41;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.15); }
+}
+
+@layer utilities {
+  /* Glass card */
+  .glass {
+    background: rgba(18, 18, 20, 0.8);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-hover {
+    @apply glass transition-all duration-300;
+  }
+  .glass-hover:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(22, 22, 24, 0.9);
+  }
+
+  /* Glow utilities */
+  .glow-green { box-shadow: 0 0 40px rgba(0, 255, 65, 0.15); }
+  .glow-red   { box-shadow: 0 0 40px rgba(239, 68, 68, 0.15); }
+  .glow-blue  { box-shadow: 0 0 40px rgba(96, 165, 250, 0.15); }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-white via-white to-zinc-400 bg-clip-text text-transparent;
+  }
+
+  /* Monospace font */
+  .mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  /* Subtle text balance */
+  .text-balance { text-wrap: balance; }
+
+  /* Panel */
+  .panel {
+    background: rgba(12, 12, 14, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 1rem;
+  }
+
+  /* Green accent border */
+  .border-accent { border-color: rgba(0, 255, 65, 0.25); }
+
+  /* Status dot pulse */
+  .status-pulse {
+    @apply w-2 h-2 rounded-full bg-[#00FF41];
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px rgba(0, 255, 65, 0.6); }
+    50% { opacity: 0.4; box-shadow: 0 0 3px rgba(0, 255, 65, 0.2); }
+  }
+
+  /* Terminal line */
+  .terminal-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    padding: 0.1rem 0;
+  }
+}
